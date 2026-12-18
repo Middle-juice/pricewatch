@@ -15,16 +15,18 @@ Prefer `main` unless you explicitly need the extras below.
 
 Experimental and optional features that may add dependencies or complexity.
 
-Candidates for this branch:
+Already started:
 
-- Playwright / Selenium backend (real browser automation outside the sandbox binary)
+- **Playwright backend** — real Chromium for sites that block plain HTTP (see `docs/ENHANCED.md`)
+
+Still candidates:
+
 - Proxy rotation lists and retry/backoff policies
 - Per-domain plugin parsers with heavier logic
 - Webhooks (Telegram, Discord, generic HTTP)
 - Multi-currency conversion helpers
 - Optional FastAPI / tiny web UI
 - Docker image and compose examples
-- More aggressive anti-bot workarounds
 
 Rules of thumb:
 
@@ -38,6 +40,8 @@ Rules of thumb:
 git clone https://github.com/Middle-juice/pricewatch.git
 cd pricewatch
 git checkout enhanced
+pip install -r requirements-enhanced.txt   # only if you need Playwright
+playwright install chromium                # first time only
 ```
 
 Keep the public CLI of the core script compatible where possible, so switching branches does not break agent scripts.

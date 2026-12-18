@@ -5,8 +5,13 @@ All notable changes to this project will be documented in this file.
 ## [enhanced] — unreleased
 
 ### Added
-- Branch `enhanced` for optional / heavier features (see `docs/BRANCHES.md`).
-- Documentation of main vs enhanced strategy.
+- Optional **Playwright** browser backend (`pw_playwright.py`).
+  - `--browser playwright` or `PRICEWATCH_USE_PLAYWRIGHT=1`
+  - Uses Chromium; respects `HTTP(S)_PROXY`
+  - Core remains importable without Playwright installed
+- `requirements-enhanced.txt`
+- `docs/ENHANCED.md` — how to install and enable Playwright
+- `docs/BRANCHES.md` — main vs enhanced strategy
 
 ## [0.1.1] — 2026-12-19 (main)
 

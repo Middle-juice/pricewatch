@@ -1,0 +1,4 @@
+# Optional dependencies for the `enhanced` branch only.
+# Core pricewatch.py still runs with zero pip packages.
+
+playwright>=1.40.0
