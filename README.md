@@ -66,8 +66,13 @@ python3 tests/test_parse.py
 |----------|-----------------|-------|
 | Wildberries | Excellent | Via public API |
 | Many independent shops | Good | Depends on schema.org / meta tags |
-| Ozon, Yandex Market | Poor / unsupported | Strong anti-bot + region blocks. Products can be stored; use `set` for manual prices or look for the same item on WB |
-| AliExpress, Lamoda, DNS, M.Video, Citilink, Megamarket | Partial | Often works via HTML parsing; may need browser |
+| Etsy | Good–Partial | Dedicated lightweight patterns + JSON-LD |
+| AliExpress | Partial | Dedicated patterns; anti-bot often requires proxy/browser |
+| eBay | Partial | Dedicated patterns; auctions vs Buy-It-Now |
+| Amazon | Poor | Strong anti-bot; best-effort patterns only |
+| Avito | Poor | Similar to Ozon — region/anti-bot blocks |
+| Ozon, Yandex Market | Poor / unsupported | Strong anti-bot + region blocks. Use `set` or WB |
+| Lamoda, DNS, M.Video, Citilink, Megamarket | Partial | HTML parsing; may need browser |
 
 **You can add any URL.** The tool will try HTTP → structured data → browser. Success depends on the site’s anti-bot measures, not on a hard-coded allow-list.
 
