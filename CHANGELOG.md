@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.1.1] — 2026-12-19
+## [enhanced] — unreleased
+
+### Added
+- Branch `enhanced` for optional / heavier features (see `docs/BRANCHES.md`).
+- Documentation of main vs enhanced strategy.
+
+## [0.1.1] — 2026-12-19 (main)
 
 ### Added
 - Lightweight domain-specific price extractors for AliExpress, Etsy, eBay and Amazon (still stdlib-only).
