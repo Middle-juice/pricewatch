@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [enhanced] — unreleased
 
 ### Added
+- **Telegram** (`pw_telegram.py`) — Bot API alerts; `--telegram` / `PRICEWATCH_TELEGRAM_AUTO`
 - **Webhooks** (`pw_webhook.py`) — POST JSON on alerts; `--webhook` / `PRICEWATCH_WEBHOOK_AUTO`
 - **Agent instructions** rewritten for autonomous operation (`docs/AGENT.md`)
 - Optional **Playwright** browser backend (`pw_playwright.py`)
