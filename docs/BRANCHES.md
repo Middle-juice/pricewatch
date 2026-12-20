@@ -18,10 +18,11 @@ Already on this branch:
 
 - **Playwright** backend — real Chromium (`docs/ENHANCED.md`)
 - **Proxy rotation + retries** — stdlib (`pw_proxy.py`)
+- **Plugin parsers** — modular domain extractors (`parsers/`)
+- **Agent instructions** — `docs/AGENT.md`
 
 Still candidates:
 
-- Plugin parsers per domain
 - Webhooks (Telegram, Discord, HTTP)
 - Docker image / compose
 - Optional tiny web UI

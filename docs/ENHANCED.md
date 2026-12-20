@@ -12,73 +12,45 @@ Nothing is automatic beyond the usual HTTP path.
 | Proxy list | `PRICEWATCH_PROXIES` or `PRICEWATCH_PROXY_FILE` | You / agent environment |
 | Retries | `PRICEWATCH_RETRIES` (default 3) | Env |
 | Delay between products | `PRICEWATCH_DELAY=2` (seconds) | Env |
+| Plugin parsers | automatic when `parsers/` is present | no flag needed |
+
+Full agent playbook: **`docs/AGENT.md`**.
 
 An AI agent will only use Playwright or proxies if you put that into its instructions or the shell environment of the scheduled job. The agent does **not** install packages or invent proxy lists on its own.
 
 ## Playwright backend
 
-Real Chromium via [Playwright](https://playwright.dev/python/) when HTTP parsing is not enough.
-
-### Install
-
 ```bash
 pip install -r requirements-enhanced.txt
 playwright install chromium
-```
-
-### Enable
-
-```bash
 python3 pricewatch.py check --browser playwright
-
-# or
-export PRICEWATCH_USE_PLAYWRIGHT=1
-python3 pricewatch.py check --browser auto
 ```
 
 ## Proxy rotation + retries
 
-Still **stdlib-only** (`pw_proxy.py`). No extra pip packages.
-
-### Configure proxies
-
 ```bash
-# comma-separated list
 export PRICEWATCH_PROXIES="http://user:pass@host1:8080,http://host2:3128"
-
-# or a file (one URL per line, # comments allowed)
-export PRICEWATCH_PROXY_FILE=/path/to/proxies.txt
-
-# classic single proxy still works
-export HTTPS_PROXY=http://user:pass@host:port
+export PRICEWATCH_RETRIES=3
+export PRICEWATCH_DELAY=2
+python3 pricewatch.py check --json
 ```
 
-### Retry policy
+## Plugin parsers
 
-```bash
-export PRICEWATCH_RETRIES=3          # attempts per request (1–10, default 3)
-export PRICEWATCH_RETRY_DELAY=1.5    # base sleep seconds (default 1.5)
-export PRICEWATCH_RETRY_BACKOFF=2.0  # multiplier each attempt (default 2.0)
-export PRICEWATCH_DELAY=2            # pause between products during `check`
-```
+Domain extractors live in `parsers/` as small modules (`HOSTS` + `parse(page, url)`).
+They are auto-discovered and run before the generic HTML parsers.
 
-On each attempt the next proxy in the list is used (round-robin). Retries apply to HTTP fetches and to Playwright fetches.
+See `parsers/README.md`. To add a shop, drop a new file in that folder — no core edits required.
 
 ## Product limits
 
-There is **no hard-coded limit** on how many products you can track. Practical bounds:
-
-- SQLite handles thousands of rows easily
-- Checks run **sequentially** (time ≈ N × seconds per product)
-- Playwright is slower per product than plain HTTP
-- Site rate limits matter more than the database
-
-For personal use (tens to a few hundred links) this is fine. Use `PRICEWATCH_DELAY` and proxies when scaling up.
+No hard-coded limit. Checks are sequential. Use `PRICEWATCH_DELAY` and proxies when scaling.
 
 ## Roadmap on this branch
 
 - [x] Playwright backend
 - [x] Proxy rotation + retry/backoff
-- [ ] Plugin parsers per domain
+- [x] Plugin parsers per domain (`parsers/` package)
+- [x] Agent instructions (`docs/AGENT.md`)
 - [ ] Webhooks
 - [ ] Docker image
